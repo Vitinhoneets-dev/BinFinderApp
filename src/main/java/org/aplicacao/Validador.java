@@ -1,6 +1,6 @@
 package org.aplicacao;
 
-
+import javax.print.DocFlavor;
 import java.util.InputMismatchException;
 
 public class Validador {
@@ -17,10 +17,10 @@ public class Validador {
         domains[2] = "@icloud.com";
         domains[3] = "@microsoft.com";
 
-
         for(int i = 0; i < domains.length; i++){
             if(email.contains(domains[i])){
                 status[0] = true;
+                return status[0];
             }else {
                 status[0] = false;
             }
@@ -92,5 +92,36 @@ public class Validador {
         }
     }
 
+    public static String validarSenha(String senha) {
+
+        switch (senha) {
+            case String s when s.length() < 8:
+                return "Senha inválida: deve ter pelo menos 8 caracteres.";
+
+            case String s when s.startsWith(" "):
+                return"a senha não pode começãr com espaço em branco";
+
+
+            //  .*          [A-Z]          .*
+            //[Pode ter     [OBRIGATÓRIO:   [Pode ter
+            //qualquer      ter uma letra   qualquer
+            //coisa aqui]    maiúscula]     coisa aqui]
+            case String s when !s.matches(".*[A-Z].*"):
+                return "a senha precisa ter pelo menos uma letra maiuscula";
+
+            //  .*          [0-9]          .*
+            //[Pode ter     [OBRIGATÓRIO:   [Pode ter
+            //qualquer        ter  um        qualquer
+            //coisa aqui]      número ]     coisa aqui]
+            case String s when !s.matches(".*[0-9].*"):
+                return "a senha precisa ter pelo menos uma numero";
+
+            case null:
+                return "Senha não pode ser nula.";
+
+            default:
+                return "senha valida";
+        }
+    }
 
 }

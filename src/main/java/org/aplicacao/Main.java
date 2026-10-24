@@ -1,26 +1,17 @@
 package org.aplicacao;
 
-import java.util.Scanner;
+import org.aplicacao.ui.Menu;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
+        Menu menu = new Menu();
 
-        String email;
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Digite seu email: ");
-        email = sc.nextLine();
-
-        String emailString = email.toString();
-
-        boolean result = Validador.validarEmail(emailString);
-
-        if (result) {
-            System.out.println("Email valido");
-
+        if (menu.iniciar()) {
+            // o código segue daqui depois do login
+            System.out.println("Bem-vindo ao sistema!");
+            // ... resto do programa ...
         } else {
-            System.out.println("Email invalido");
+            System.out.println("Programa encerrado.");
         }
-    }}
-
+    }
+}
