@@ -31,12 +31,14 @@ public class Menu {
                 case "2" -> {
                     System.out.println("Digite seu nome:");
                     String nome = scanner.nextLine().trim();
+                    System.out.println("digite seu endereço:");
+                    String endereco = scanner.nextLine().trim();
                     System.out.println("Digite seu e-mail:");
                     String email = scanner.nextLine().trim();
                     System.out.println("Digite sua senha:");
                     String senha = scanner.nextLine();
 
-                    String validacao = login.cadastrarNovoUsuario(nome, email, senha);
+                    String validacao = login.cadastrarNovoUsuario(nome, email, senha, endereco);
                     System.out.println(validacao);
 
                     if (validacao.equals("Usuário cadastrado!")) {   // use o texto exato do seu método
@@ -51,6 +53,9 @@ public class Menu {
             }
         }
     }
+
+
+    //UI do menu:
     private void exibir() {
         System.out.println();
         System.out.println(Cores.CIANO + "╔" + "═".repeat(LARGURA) + "╗");

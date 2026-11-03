@@ -8,12 +8,13 @@ import java.sql.*;
 public class UsuarioDao {
 
     public void cadastrar(Usuario usuario) throws SQLException {
-        String sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO usuarios (nome, email, senha, endereco) VALUES (?, ?, ?, ?)";
         try (Connection c = Database.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, usuario.getNome());
             ps.setString(2, usuario.getEmail());
             ps.setString(3, usuario.getSenha());
+            ps.setString(4, usuario.getEndereco());
             ps.executeUpdate();
         }
     }

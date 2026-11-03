@@ -15,7 +15,8 @@ public class Database {
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 email TEXT NOT NULL UNIQUE,
-                senha TEXT NOT NULL
+                senha TEXT NOT NULL,
+                endereco TEXT NOT NULL                            
             )
             """;
         try (Connection c = conectar(); Statement st = c.createStatement()) {

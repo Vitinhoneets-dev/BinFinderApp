@@ -7,7 +7,7 @@ import org.aplicacao.model.Usuario;
 
 public class login {
 
-    public static String cadastrarNovoUsuario(String nome, String email, String senha) {
+    public static String cadastrarNovoUsuario(String nome, String email, String senha, String endereco) {
         String status = "";
         try {
             Database.iniciar();
@@ -31,7 +31,7 @@ public class login {
             } else if (dao.emailExiste(email)) {
                 System.out.println("Este e-mail já está cadastrado, tente novamente.");
             } else {
-                dao.cadastrar(new Usuario(nome, email, senha));
+                dao.cadastrar(new Usuario(nome, email, senha, endereco));
 //                System.out.println("Usuário cadastrado!");
                 status = "Usuário cadastrado!";
             }
