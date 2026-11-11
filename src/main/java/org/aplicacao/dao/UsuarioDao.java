@@ -1,5 +1,6 @@
 package org.aplicacao.dao;
 
+import org.aplicacao.Sessao;
 import org.aplicacao.database.Database;
 import org.aplicacao.model.Usuario;
 
@@ -8,6 +9,7 @@ import java.sql.*;
 public class UsuarioDao {
 
     public void cadastrar(Usuario usuario) throws SQLException {
+
         String sql = "INSERT INTO usuarios (nome, email, senha, endereco) VALUES (?, ?, ?, ?)";
         try (Connection c = Database.conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -42,40 +44,87 @@ public class UsuarioDao {
         }
     }
 
-    public static String buscaUsuario(String nome) throws Exception {
-        String volta = "";
+    public static String buscaUsuario(String email, String operacao) {
 
-        //Abre a conexão e cria o Statement
-        try (Connection c = Database.conectar()) {
+        String coluna = switch (operacao) {
+            case "id", "nome", "endereco", "email" -> operacao;
+            default -> null;
+        };
 
-            Connection conn = Database.conectar();
-            Statement stmt = conn.createStatement();
+        if (coluna == null) {
+            System.out.println("buscaUsuario: operacao invalida -> " + operacao);
+            return null;
+        }
 
+        String sql = "SELECT " + coluna + " FROM usuarios WHERE email = ?";
 
-            //Define o termo de busca direto na query (cuidado com aspas simples)
+        try (Connection conn = Database.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            String nomeBuscado = nome;
-            String sql = "SELECT * FROM usuarios WHERE nome = '" + nomeBuscado + "'";
+            ps.setString(1, email);
 
-
-            //Executa e lê os dados
-
-            ResultSet rs = stmt.executeQuery(sql);
-            while (rs.next()) {
-
-                volta = (" ID: " + rs.getString("id") + " | Nome: " + rs.getString("nome") +  " | Email: " + rs.getString("email") + " | Endereço: " + rs.getString("endereco"));
-
-                volta = volta.toString();
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString(coluna);
+                }
+                System.out.println("buscaUsuario: nenhum usuario com email=[" + email + "]");
             }
 
-            //Fecha tudo de uma vez
-            rs.close();
-            stmt.close();
-            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
 
+        return null;
+    }
 
-            return volta;
+    public static String updateUserInfo (String operacao, String troca) {
 
+        String coluna = switch (operacao) {
+            case "nome"     -> "nome";
+            case "endereco" -> "endereco";
+            case "email"    -> "email";
+            case "senha"    -> "senha";
+            default -> null;
+        };
+
+        if (coluna == null) {
+            return "erro";
+        }
+
+        String idUser = Sessao.userId;
+
+        String sql = "UPDATE usuarios SET " + coluna + " = ? WHERE id = ?";
+
+        try (Connection conn = Database.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, troca);
+            ps.setString(2, idUser);
+
+            int linhas = ps.executeUpdate();
+            return "usuario atualizado"; // true se algum usuário foi atualizado
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            return "erro";
+        }
+    }
+    public static boolean delete(String userEmail) {
+
+        String sql = "DELETE FROM usuarios WHERE email = ?";
+
+        try (Connection conn = Database.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userEmail);
+
+            ps.executeUpdate();
+            System.out.println("usuario deletado!");
+            return true;
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            return true;
         }
     }
 }
+

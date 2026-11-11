@@ -1,7 +1,10 @@
 package org.aplicacao;
 
+import org.aplicacao.ui.Cores;
+
 import javax.print.DocFlavor;
 import java.util.InputMismatchException;
+import java.util.Scanner;
 
 public class Validador {
     public static boolean validarEmail(String email) {
@@ -124,4 +127,45 @@ public class Validador {
         }
     }
 
+    public static String coletaEndereco(){
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Número: ");
+        int numero = sc.nextInt();
+
+        System.out.println("Rua: ");
+        String rua = sc.nextLine();
+
+        System.out.println("Bairro: ");
+        String bairro = sc.nextLine();
+
+        System.out.println("Cidade: ");
+        String cidade = sc.nextLine();
+
+        System.out.println("Estado: ");
+        String estado = sc.nextLine();
+
+        System.out.println("CEP: ");
+        String cep = sc.nextLine();
+
+        return validarEndereco(numero, rua, bairro, cidade, estado, cep);
+    }
+
+    public static String validarEndereco(int numero, String rua, String bairro, String cidade, String estado, String cep) {
+        String endereco = numero + " " + rua +", "+ bairro +", "+ cidade +", "+ estado +", "+" -"+ cep;
+        String numeroCasa =  ""+ numero;
+        String ruaCasa =  ""+ rua;
+        String bairroCasa =  ""+ bairro;
+        String cidadeCasa =  ""+ cidade;
+        String estadoCasa =  ""+ estado;
+        String cepCasa =  ""+ cep;
+
+        if (numeroCasa.isEmpty() || ruaCasa.isEmpty() || bairroCasa.isEmpty() || cidadeCasa.isEmpty() ||  estadoCasa.isEmpty() || cepCasa.isEmpty()) {
+            return "Por favor preencha todos os campos";
+        }if (numero <= 0) {
+            return "insira um numero valido";
+        }else{
+            return endereco;
+        }
+    }
 }

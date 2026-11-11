@@ -1,7 +1,9 @@
 package org.aplicacao.ui;
 
+import org.aplicacao.Validador;
+import org.aplicacao.dao.UsuarioDao;
 import org.aplicacao.login;
-
+import org.aplicacao.Sessao;
 import java.util.Scanner;
 
 public class Menu {
@@ -10,50 +12,77 @@ public class Menu {
 
     private final Scanner scanner = new Scanner(System.in);
 
-    public boolean iniciar() {
+
+    public String iniciar() {
         while (true) {
             exibir();
             String opcao = scanner.nextLine().trim();
 
+            String email = "";
+
             switch (opcao) {
                 case "1" -> {
                     System.out.println("Digite seu e-mail:");
-                    String email = scanner.nextLine().trim();
+                    email = scanner.nextLine().trim();
                     System.out.println("Digite sua senha:");
                     String senha = scanner.nextLine();
 
                     if (login.autenticarLogin(email, senha)) {
                         System.out.println(Cores.VERDE + "Login efetuado com sucesso" + Cores.RESET);
-                        return true;
+                        try {
+                            carregarSessao(email);
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
+                        return email;
+                    } else {
+                        System.out.println(Cores.VERMELHO + Cores.NEGRITO + "Login ou senha incorretos" + Cores.RESET);
                     }
-                    System.out.println(Cores.VERMELHO + Cores.NEGRITO + "Login ou senha incorretos" + Cores.RESET);
                 }
                 case "2" -> {
+
                     System.out.println("Digite seu nome:");
                     String nome = scanner.nextLine().trim();
+                    nome = nome.toLowerCase();
+
                     System.out.println("digite seu endereço:");
-                    String endereco = scanner.nextLine().trim();
+                    String endereco = Validador.coletaEndereco();
                     System.out.println("Digite seu e-mail:");
-                    String email = scanner.nextLine().trim();
+                    email = scanner.nextLine().trim();
+
                     System.out.println("Digite sua senha:");
                     String senha = scanner.nextLine();
 
                     String validacao = login.cadastrarNovoUsuario(nome, email, senha, endereco);
                     System.out.println(validacao);
 
+
                     if (validacao.equals("Usuário cadastrado!")) {   // use o texto exato do seu método
-                        return true;
+                        try {
+                         carregarSessao(email);
+                            System.out.println("id=" + Sessao.userId + " | nome=" + Sessao.userName + " | end=" + Sessao.userAdress);
+                    } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
+                        return email;
                     }
                 }
                 case "0" -> {
                     System.out.println(Cores.AMARELO + "\nAté logo!" + Cores.RESET);
-                    return false;
+                    Sessao.limpar();
+                    return "not";
                 }
                 default -> System.out.println(Cores.VERMELHO + "\nOpção inválida, tente novamente." + Cores.RESET);
             }
         }
     }
 
+    private void carregarSessao(String email) throws Exception{
+        Sessao.userEmail  = email;
+        Sessao.userAdress = UsuarioDao.buscaUsuario(email, "endereco");
+        Sessao.userId     = UsuarioDao.buscaUsuario(email, "id");
+        Sessao.userName   = UsuarioDao.buscaUsuario(email, "nome");
+    }
 
     //UI do menu:
     private void exibir() {

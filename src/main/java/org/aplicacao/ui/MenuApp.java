@@ -1,15 +1,14 @@
 package org.aplicacao.ui;
 
-import org.aplicacao.login;
 
+import org.aplicacao.Sessao;
 import java.util.Scanner;
 
 public class MenuApp {
-    private static final String TITULO = "BINFINDER APP";
-    private static final String SUBTITULO = "";
     private static final int LARGURA = 36;
 
     private final Scanner scanner = new Scanner(System.in);
+    private final MenuGerenciarConta menuConta = new MenuGerenciarConta();
 
     public boolean iniciar() {
         while (true) {
@@ -18,6 +17,8 @@ public class MenuApp {
 
             switch (opcao) {
                 case "1" -> {
+                    menuConta.iniciar();
+                    break;
                 }
                 case "2" -> {
                 }
@@ -35,11 +36,12 @@ public class MenuApp {
     private void exibir() {
         System.out.println();
         System.out.println(Cores.CIANO + "╔" + "═".repeat(LARGURA) + "╗");
-        System.out.println(centralizar(TITULO));
+        System.out.println(centralizar("BEM VINDO"));
+        System.out.println(centralizar(Sessao.userName));
         System.out.println("╠" + "═".repeat(LARGURA) + "╣");
         System.out.println(linha(""));
-        System.out.println(linha("   [1]  Login"));
-        System.out.println(linha("   [2]  Cadastro"));
+        System.out.println(linha("   [1]  Gerenciar conta"));
+        System.out.println(linha("   [2]  ****"));
         System.out.println(linha("   [0]  Sair"));
         System.out.println(linha(""));
         System.out.println("╚" + "═".repeat(LARGURA) + "╝" + Cores.RESET);
