@@ -9,6 +9,8 @@ public class MenuApp {
 
     private final Scanner scanner = new Scanner(System.in);
     private final MenuGerenciarConta menuConta = new MenuGerenciarConta();
+    private final MenuMaterial menuMaterial = new MenuMaterial();
+
 
     public boolean iniciar() {
         while (true) {
@@ -21,6 +23,7 @@ public class MenuApp {
                     break;
                 }
                 case "2" -> {
+                    menuMaterial.iniciar();
                 }
                 case "0" -> {
                     System.out.println(Cores.AMARELO + "\nAté logo!" + Cores.RESET);
@@ -41,7 +44,7 @@ public class MenuApp {
         System.out.println("╠" + "═".repeat(LARGURA) + "╣");
         System.out.println(linha(""));
         System.out.println(linha("   [1]  Gerenciar conta"));
-        System.out.println(linha("   [2]  ****"));
+        System.out.println(linha("   [2]  Materiais"));
         System.out.println(linha("   [0]  Sair"));
         System.out.println(linha(""));
         System.out.println("╚" + "═".repeat(LARGURA) + "╝" + Cores.RESET);

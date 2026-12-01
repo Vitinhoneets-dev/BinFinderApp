@@ -4,6 +4,8 @@ import org.aplicacao.Validador;
 import org.aplicacao.dao.UsuarioDao;
 import org.aplicacao.login;
 import org.aplicacao.Sessao;
+
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Menu {
@@ -43,10 +45,11 @@ public class Menu {
 
                     System.out.println("Digite seu nome:");
                     String nome = scanner.nextLine().trim();
-                    nome = nome.toLowerCase();
+
 
                     System.out.println("digite seu endereço:");
                     String endereco = Validador.coletaEndereco();
+
                     System.out.println("Digite seu e-mail:");
                     email = scanner.nextLine().trim();
 

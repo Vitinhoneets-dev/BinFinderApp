@@ -4,12 +4,13 @@ import org.aplicacao.ui.Cores;
 
 import javax.print.DocFlavor;
 import java.util.InputMismatchException;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Validador {
     public static boolean validarEmail(String email) {
 
-        email = email.toLowerCase();
+        email = email;
         email = email.replace(" ", "");
 
         Boolean[] status = new Boolean[1];
@@ -130,25 +131,25 @@ public class Validador {
     public static String coletaEndereco(){
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Número: ");
-        int numero = sc.nextInt();
+        System.out.println("Número: \n");
+        String numero = sc.nextLine();
 
-        System.out.println("Rua: ");
+        System.out.println("Rua/logadouro: \n");
         String rua = sc.nextLine();
 
-        System.out.println("Bairro: ");
+        System.out.println("Bairro: \n");
         String bairro = sc.nextLine();
 
-        System.out.println("Cidade: ");
+        System.out.println("Cidade: \n");
         String cidade = sc.nextLine();
 
-        System.out.println("Estado: ");
+        System.out.println("Estado: \n");
         String estado = sc.nextLine();
 
-        System.out.println("CEP: ");
+        System.out.println("CEP: \2n");
         String cep = sc.nextLine();
 
-        return validarEndereco(numero, rua, bairro, cidade, estado, cep);
+        return "numero, rua, bairro, cidade, estado, cep";
     }
 
     public static String validarEndereco(int numero, String rua, String bairro, String cidade, String estado, String cep) {

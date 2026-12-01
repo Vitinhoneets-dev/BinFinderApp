@@ -3,7 +3,10 @@ package org.aplicacao;
 
 import org.aplicacao.dao.UsuarioDao;
 import org.aplicacao.database.Database;
+import org.aplicacao.database.DatabaseMaterial;
 import org.aplicacao.model.Usuario;
+
+import java.util.Locale;
 
 public class login {
 
@@ -11,6 +14,7 @@ public class login {
         String status = "";
         try {
             Database.iniciar();
+            DatabaseMaterial.iniciar();
             UsuarioDao dao = new UsuarioDao();
 
 //            System.out.println(Validador.validarSenha(senha));
@@ -46,6 +50,7 @@ public class login {
     public static boolean autenticarLogin(String email, String senha) {
         UsuarioDao dao = new UsuarioDao();
         boolean status = false;
+        email.toLowerCase();
         try {
             if (dao.autenticar(email, senha)) {
                 status = true;

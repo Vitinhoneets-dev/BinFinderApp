@@ -17,9 +17,9 @@ public class Usuario {
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
-    public String getNome() { return nome; }
+    public String getNome() { return nome.toUpperCase(); }
     public String getSenha() { return senha; }
-    public String getEmail() { return email; }
+    public String getEmail() { return email.toLowerCase(); }
     public String getEndereco() { return endereco; }
 }
 

@@ -1,10 +1,7 @@
 package org.aplicacao.ui;
 
 import java.sql.SQLException;
-import java.sql.SQLOutput;
 import java.util.Scanner;
-
-import jdk.swing.interop.SwingInterOpUtils;
 import org.aplicacao.Sessao;
 import org.aplicacao.Validador;
 import org.aplicacao.dao.UsuarioDao;
